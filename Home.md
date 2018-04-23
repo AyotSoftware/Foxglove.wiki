@@ -1,1 +1,11 @@
-Welcome to the Foxglove wiki!
+The idea for Foxglove came as I was considering a new data driven website and realised that a lot of the display work is duplicated.  Retrieving data is easy; displaying it is the hard bit and, whilst there are back end frameworks, there are not that many front end frameworks that work at this kind of level.
+
+Back in the days of DOS, we used tools known as "4GLs" (fourth generation languages). These had database bindings built in and it was really very easy to create query-driven forms and tables.  Microsoft Access is perhaps the best known Windows 4GL.  The breed was killed off when Visual Basic included data-bound controls that could manipulate any ODBC source.
+
+Foxglove's intent is to provide sophisticated data controls for a responsive website that, through the back end, can access structured data from a variety of sources, not just tabular data from a database. So far, so much like a BI system.  We can then add PDF generation (report writer).  
+
+The difference between Foxglove and these tools is that Foxglove supports data entry as well, especially tabular/spreadsheet entry with lookups (think postcode choosers that automatically give you a dropdown with matching postcodes as you type) in addition to the standard form-based entry. Obviously this will need to be protected by a rights system.
+
+The code is written in Javascript using NodeJS to drive the backend. As part of this project, we will need a common data access layer that, in turn, talks to REST systems, SOAP systems, NoSQL databases and RDBMSs. Each of these "source type" layers then has "drivers" that allows them to talk to the sources. For example, the RDBMS layer will have drivers for MySQL, MariaDB, PostgreSQL, sqlite, etc.
+
+Whilst it would be theoretically possible to write a system against one data source then run it against another of the same type, in practice this depends on their compatibility and the complexity of the queries used. This is not an attempt to build an equivalent to ODBC for NodeJS!
